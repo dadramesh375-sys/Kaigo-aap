@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box}body{font-family:sans-serif;background:#f0f4f8;margin:0;padding:12px;color:#222}.header{background:#1565c0;color:#fff;padding:14px;border-radius:14px;text-align:center;margin-bottom:10px}.header h2{margin:0;font-size:18px}.tabs{display:flex;gap:5px;margin-bottom:10px}.tab-btn{flex:1;padding:10px 4px;border:none;border-radius:9px;background:#dce4ec;font-weight:bold;font-size:13px}.tab-btn.active{background:#1565c0;color:#fff}.cat-bar{display:flex;overflow-x:auto;gap:5px;padding-bottom:6px;margin-bottom:8px}.cat-btn{white-space:nowrap;padding:6px 10px;border:1px solid #1565c0;border-radius:18px;background:#fff;color:#1565c0;font-size:12px;font-weight:bold}.cat-btn.active{background:#1565c0;color:#fff}.card{background:#fff;padding:18px;border-radius:15px;box-shadow:0 3px 10px rgba(0,0,0,.08);text-align:center}.badge{background:#e3f2fd;color:#0d47a1;padding:4px 12px;border-radius:15px;font-size:12px;font-weight:bold}.jp-main{font-size:24px;margin:14px 0 4px;font-weight:bold}.romaji{color:#666;font-size:14px;margin-bottom:12px}.detail-box{background:#e8f5e9;border-left:4px solid #2e7d32;padding:12px;border-radius:8px;text-align:left;margin:12px 0;display:none}.np-text{font-size:15px;font-weight:bold;color:#1b5e20;margin-bottom:4px}.tip-text{font-size:13px;line-height:1.4}.btn-full{width:100%;padding:12px;border:none;border-radius:10px;background:#0288d1;color:#fff;font-size:15px;font-weight:bold;margin-bottom:10px}.nav-row{display:flex;gap:10px}.btn-nav{flex:1;padding:10px;border:none;border-radius:10px;color:#fff;font-weight:bold;font-size:14px}.prev{background:#607d8b}.next{background:#2e7d32}.guide-item{background:#fff;padding:12px;border-radius:11px;margin-bottom:8px;text-align:left;border-left:5px solid #1565c0}.guide-item h4{margin:0 0 4px;color:#0d47a1;font-size:15px}.guide-item p{margin:0;font-size:13px;line-height:1.4}.quiz-opt{width:100%;padding:11px;margin:5px 0;border:2px solid #dce4ec;border-radius:10px;background:#fff;font-size:14px;font-weight:bold;text-align:left}.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="header"><h2>🇯🇵 खाइगो मास्टर (Kaigo Pro)</h2></div>
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('words',this)">📚 शब्द/संवाद</button>
+  <button class="tab-btn" onclick="switchTab('guide',this)">🩺 कामको नियम</button>
+  <button class="tab-btn" onclick="switchTab('quiz',this)">🧠 क्विज</button>
+</div>
+<div id="tab-words">
+  <div class="cat-bar">
+    <button class="cat-btn active" onclick="filterCat('all',this)">सबै</button>
+    <button class="cat-btn" onclick="filterCat('meal',this)">🍚 खाना</button>
+    <button class="cat-btn" onclick="filterCat('bath',this)">🛁 नुहाउने</button>
+    <button class="cat-btn" onclick="filterCat('toilet',this)">🚽 दिसा-पिसाब</button>
+    <button class="cat-btn" onclick="filterCat('move',this)">♿ हिँडडुल</button>
+    <button class="cat-btn" onclick="filterCat('health',this)">🩺 स्वास्थ्य</button>
+  </div>
+  <div class="card">
+    <span class="badge" id="counter">1 / 15</span>
+    <div class="jp-main" id="jp-word"></div>
+    <div class="romaji" id="romaji-word"></div>
+    <div class="detail-box" id="detail-box">
+      <div class="np-text" id="np-meaning"></div>
+      <div class="tip-text" id="care-tip"></div>
+    </div>
+    <button class="btn-full" onclick="showDetail()">अर्थ र टिप्स हेर्नुहोस्</button>
+    <div class="nav-row">
+      <button class="btn-nav prev" onclick="prevItem()">⬅ अघिल्लो</button>
+      <button class="btn-nav next" onclick="nextItem()">अर्को ➡</button>
+    </div>
+  </div>
+</div>
+<div id="tab-guide" class="hidden">
+  <div class="guide-item"><h4>१. भाइटल चेक (Vital Check)</h4><p>ज्वरो (体温), रक्तचाप (血圧), नाडी (脈拍), र अक्सिजन (SpO2) नापिन्छ। ३७.५°C भन्दा बढी ज्वरो देखिए नर्सलाई रिपोर्ट गर्नुहोस्।</p></div>
+  <div class="guide-item"><h4>२. खाना खुवाउने नियम (食事介助)</h4><p>सीधा ९० डिग्रीमा बसाएर चिउँडो हल्का झुकाएर खुवाउनुहोस्। सर्कने (誤嚥) बाट बचाउन पानीमा とろみ (बाक्लो पाउडर) हालिन्छ।</p></div>
+  <div class="guide-item"><h4>३. नुहाउने सुरक्षा (入浴介助)</h4><p>नुहाउनु अघि रक्तचाप जाँच्नुहोस् र तातो पानीको तापक्रम पहिले आफ्नै हातले छामेर जाँच्नुहोस्।</p></div>
+  <div class="guide-item"><h4>४. ओछ्यानको घाउ रोकथाम (体位交換)</h4><p>ढाडमा घाउ (床ずれ) हुन नदिन हरेक २ घण्टामा सुत्ने कोल्टो (पोजिसन) फेर्नुपर्छ।</p></div>
+  <div class="guide-item"><h4>५. हो-रेन-सो (報連相)</h4><p>सानो परिवर्तन वा गल्ती नलुकाई 報告 (रिपोर्ट), 連絡 (सम्पर्क), र 相談 (सल्लाह) तुरुन्त सिनियरसँग गर्नुहोस्।</p></div>
+</div>
+<div id="tab-quiz" class="hidden">
+  <div class="card">
+    <span class="badge" id="quiz-score">स्कोर: 0</span>
+    <h3 id="quiz-q" style="margin:15px 0"></h3>
+    <div id="quiz-options"></div>
+    <p id="quiz-feedback" style="font-weight:bold;margin-top:10px"></p>
+    <button class="btn-full" style="background:#2e7d32;margin-top:8px" onclick="loadQuiz()">अर्को प्रश्न ➡</button>
+  </div>
+</div>
+<script>
+const allData=[
+{cat:"meal",jp:"食事介助 (しょくじかいじょ)",romaji:"Shokuji Kaijo",np:"खाना खुवाउन सहयोग गर्ने कार्य",tip:"टिप्स: आँखाको स्तरमा बसेर सानो चम्चाले बिस्तारै खुवाउनुहोस्।"},
+{cat:"meal",jp:"誤嚥 (ごえん)",romaji:"Goen",np:"खाना वा थुक श्वासनलीमा अड्किनु (सर्कनु)",tip:"टिप्स: खाँदा खोकी लागेमा तुरुन्त खाना रोकेर नर्सलाई खबर गर्नुहोस्।"},
+{cat:"meal",jp:"とろみ (Toromi)",romaji:"Toromi",np:"झोल कुरा बाक्लो बनाउने पाउडर",tip:"टिप्स: पानी सर्कने समस्या भएका वृद्धवृद्धाको चिया वा सुपमा हालिन्छ।"},
+{cat:"bath",jp:"入浴介助 (にゅうよくかいじょ)",romaji:"Nyuyoku Kaijo",np:"नुहाउन सहयोग गर्ने कार्य",tip:"टिप्स: बाथरुम चिसो छ भने पहिले तातो पानी छर्केर न्यानो बनाउनुहोस्।"},
+{cat:"bath",jp:"清拭 (せいしき)",romaji:"Seishiki",np:"तातो रुमालले शरीर पुछिदिने कार्य",tip:"टिप्स: ज्वरो आएको वा नुहाउन नसक्ने अवस्थामा शरीर सफा गर्न गरिन्छ।"},
+{cat:"bath",jp:"着脱介助 (ちゃくだつかいじょ)",romaji:"Chakudatsu Kaijo",np:"लुगा लगाइदिने र फुकालिदिने कार्य",tip:"टिप्स: फुकाल्दा सद्दे हातबाट र लगाउँदा कमजोर हातबाट सुरु गर्नुहोस्।"},
+{cat:"toilet",jp:"排泄介助 (はいせつかいじょ)",romaji:"Haisetsu Kaijo",np:"दिसा-पिसाब गराउन सहयोग गर्ने कार्य",tip:"टिप्स: वृद्धवृद्धाको गोपनीयता र आत्मसम्मानको सधैँ ख्याल राख्नुहोस्।"},
+{cat:"toilet",jp:"おむつ交換 (おむつこうかん)",romaji:"Omutsu Koukan",np:"डाइपर (Diaper) फेर्ने कार्य",tip:"टिप्स: छाला रातो भएको छ कि छैन भनेर हरेक पटक जाँच्नुहोस्।"},
+{cat:"move",jp:"移乗 (いじょう)",romaji:"Ijou",np:"ओछ्यानबाट ह्वीलचेयरमा सार्ने कार्य",tip:"टिप्स: सार्नुअघि ह्वीलचेयरको ब्रेक (Brake) लक गर्न नबिर्सनुहोस्।"},
+{cat:"move",jp:"車いす (くるまいす)",romaji:"Kurumaisu",np:"ह्वीलचेयर (Wheelchair)",tip:"टिप्स: ओरालोमा जाँदा ह्वीलचेयरलाई पछाडि फर्काएर बिस्तारै झार्नुहोस्।"},
+{cat:"move",jp:"体位交換 (たいいこうかん)",romaji:"Taii Koukan",np:"सुत्ने पोजिसन (कोल्टो) फेर्ने कार्य",tip:"टिप्स: ओछ्यानको घाउ (床ずれ) हुन नदिन हरेक २ घण्टामा पोजिसन फेर्नुहोस्।"},
+{cat:"health",jp:"バイタル測定 (そくてい)",romaji:"Baitaru Sokutei",np:"ज्वरो, रक्तचाप, नाडी जाँच्ने कार्य",tip:"टिप्स: सधैँको सामान्य अवस्था भन्दा फरक छ कि भनेर हेर्नुहोस्।"},
+{cat:"health",jp:"服薬介助 (ふくやくかいじょ)",romaji:"Fukuyaku Kaijo",np:"औषधि खुवाउन सहयोग गर्ने कार्य",tip:"टिप्स: सही व्यक्ति, सही औषधि, र सही समय हो कि भनेर जाँच्नुहोस्।"},
+{cat:"health",jp:"失礼します (しつれいします)",romaji:"Shitsurei shimasu",np:"माफ गर्नुहोला / भित्र आउन अनुमति माग्छु",tip:"टिप्स: कोठामा पस्नुअघि ढोका ढकढक्याएर यो शब्द बोल्नु अनिवार्य छ।"},
+{cat:"health",jp:"お加減はいかがですか",romaji:"Okagen wa ikaga desu ka",np:"तपाईँको स्वास्थ्य कस्तो छ?",tip:"टिप्स: बिहान भेट्ने बित्तिकै मुस्कानका साथ सन्चो-बिसन्चो सोध्नुहोस्।"}
+];
+let filtered=[...allData],idx=0,score=0;
+function renderCard(){const i=filtered[idx];document.getElementById("counter").innerText=(idx+1)+" / "+filtered.length;document.getElementById("jp-word").innerText=i.jp;document.getElementById("romaji-word").innerText=i.romaji;document.getElementById("np-meaning").innerText="अर्थ: "+i.np;document.getElementById("care-tip").innerText=i.tip;document.getElementById("detail-box").style.display="none"}
+function showDetail(){document.getElementById("detail-box").style.display="block"}
+function nextItem(){idx=(idx+1)%filtered.length;renderCard()}
+function prevItem(){idx=(idx-1+filtered.length)%filtered.length;renderCard()}
+function filterCat(c,b){document.querySelectorAll(".cat-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");filtered=c==="all"?[...allData]:allData.filter(d=>d.cat===c);idx=0;renderCard()}
+function switchTab(t,b){document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");["words","guide","quiz"].forEach(id=>document.getElementById("tab-"+id).classList.add("hidden"));document.getElementById("tab-"+t).classList.remove("hidden");if(t==="quiz")loadQuiz()}
+function loadQuiz(){document.getElementById("quiz-feedback").innerText="";const c=allData[Math.floor(Math.random()*allData.length)];document.getElementById("quiz-q").innerText="'"+c.jp+"' को सही अर्थ के हो?";let ch=[c.np];while(ch.length<3){let r=allData[Math.floor(Math.random()*allData.length)].np;if(!ch.includes(r))ch.push(r)}ch.sort(()=>Math.random()-.5);const d=document.getElementById("quiz-options");d.innerHTML="";ch.forEach(x=>{const b=document.createElement("button");b.className="quiz-opt";b.innerText=x;b.onclick=()=>{const f=document.getElementById("quiz-feedback");if(x===c.np){score++;document.getElementById("quiz-score").innerText="स्कोर: "+score;f.style.color="green";f.innerText="✅ स्याबास! सही उत्तर!"}else{f.style.color="red";f.innerText="❌ गलत भयो! सही उत्तर: "+c.np}};d.appendChild(b)})}
+renderCard();
+</script>footer style="margin-top: 30px; padding: 18px; background: #f8fafc; border-top: 2px solid #e2e8f0; text-align: center; font-family: sans-serif; border-radius: 12px;"> <p style="margin: 4px 0; font-size: 16px; color: #1e293b;"><strong>👤 नाम:</strong> रमेश श्रेष्ठ</p> <p style="margin: 4px 0; font-size: 14px; color: #334155;"><strong>📍 ठेगाना:</strong> ओसाका, जापान</p> <p style="margin: 4px 0; font-size: 14px; color: #334155;"><strong>🏠 घर / देश:</strong> नेपाल</p> </footer>
+</body>
+</html>
